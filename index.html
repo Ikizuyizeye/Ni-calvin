@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Motors | Performance-Driven Luxury Cars</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .car-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .speed-meter::after {
+            content: '';
+            position: absolute;
+            height: 100%;
+            width: var(--speed-percent);
+            background: linear-gradient(90deg, #10b981 0%, #3b82f6 100%);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <!-- Navigation -->
+    <nav class="bg-black text-white py-4 px-6 sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-emerald-400">ELITE MOTORS</a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#featured" class="hover:text-emerald-400 transition">Featured</a>
+                <a href="#search" class="hover:text-emerald-400 transition">Find Your Car</a>
+                <a href="#metrics" class="hover:text-emerald-400 transition">Our Metrics</a>
+            </div>
+            <button class="md:hidden">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative h-screen flex items-center justify-center bg-[url('https://images.unsplash.com/photo-1494972308805-463bc619d34e?ixlib=rb-4.0.3')] bg-cover bg-center">
+        <div class="absolute inset-0 bg-black/60"></div>
+        <div class="text-center relative z-10 px-4 text-white">
+            <h1 class="text-4xl md:text-6xl font-bold mb-4">SELECT BY <span class="text-emerald-400">PERFORMANCE</span></h1>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">We evaluate every vehicle on 3 key pillars: Build Quality, Aesthetic Design, and Raw Speed</p>
+            <a href="#search" class="bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-3 rounded-full font-semibold transition">Browse Inventory</a>
+        </div>
+    </header>
+
+    <!-- Featured Cars -->
+    <section id="featured" class="py-16 px-4">
+        <div class="container mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-12">CURATED <span class="text-emerald-600">SHOWCASE</span></h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Car 1 -->
+                <div class="car-card bg-white rounded-xl overflow-hidden shadow-lg transition duration-300">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?ixlib=rb-4.0.3" alt="Porsche 911 Turbo S" class="w-full h-64 object-cover">
+                        <div class="absolute top-4 right-4 bg-emerald-600 text-white px-3 py-1 rounded-full text-sm font-semibold">TOP SPEED</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Porsche 911 Turbo S</h3>
+                        <div class="flex justify-between mb-4">
+                            <span class="text-gray-600"><i class="fas fa-tachometer-alt mr-2 text-emerald-600"></i> 330 km/h</span>
+                            <span class="text-gray-600"><i class="fas fa-star mr-2 text-amber-400"></i> 9.8/10</span>
+                        </div>
+                        <div class="mb-4">
+                            <div class="flex justify-between text-sm mb-1">
+                                <span>Build Quality</span>
+                                <span>98%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-blue-600 h-2 rounded-full" style="width: 98%"></div>
+                            </div>
+                        </div>
+                        <div class="mb-6">
+                            <div class="flex justify-between text-sm mb-1">
+                                <span>Aesthetic Score</span>
+                                <span>95%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-emerald-600 h-2 rounded-full" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        <a href="#" class="block text-center bg-black text-white py-2 rounded-lg hover:bg-gray-800 transition">View Details</a>
+                    </div>
+                </div>
+
+                <!-- Car 2 -->
+                <div class="car-card bg-white rounded-xl overflow-hidden shadow-lg transition duration-300">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1593941707882-a5bbbfe8b7c8?ixlib=rb-4.0.3" alt="Aston Martin DBS" class="w-full h-64 object-cover">
+                        <div class="absolute top-4 right-4 bg-amber-500 text-white px-3 py-1 rounded-full text-sm font-semibold">BEST DESIGN</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Aston Martin DBS</h3>
+                        <div class="flex justify-between mb-4">
+                            <span class="text-gray-600"><i class="fas fa-tachometer-alt mr-2 text-emerald-600"></i> 340 km/h</span>
+                            <span class="text-gray-600"><i class="fas fa-star mr-2 text-amber-400"></i> 9.6/10</span>
+                        </div>
+                        <div class="mb-4">
+                            <div class="flex justify-between text-sm mb-1">
+                                <span>Build Quality</span>
+                                <span>96%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-blue-600 h-2 rounded-full" style="width: 96%"></div>
+                            </div>
+                        </div>
+                        <div class="mb-6">
+                            <div class="flex justify-between text-sm mb-1">
+                                <span>Aesthetic Score</span>
+                                <span>99%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-emerald-600 h-2 rounded-full" style="width: 99%"></div>
+                            </div>
+                        </div>
+                        <a href="#" class="block text-center bg-black text-white py-2 rounded-lg hover:bg-gray-800 transition">View Details</a>
+                    </div>
+                </div>
+
+                <!-- Car 3 -->
+                <div class="car-card bg-white rounded-xl overflow-hidden shadow-lg transition duration-300">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?ixlib=rb-4.0.3" alt="Ferrari SF90 Stradale" class="w-full h-64 object-cover">
+                        <div class="absolute top-4 right-4 bg-red-600 text-white px-3 py-1 rounded-full text-sm font-semibold">HYPER PERFORMANCE</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Ferrari SF90 Stradale</h3>
+                        <div class="flex justify-between mb-4">
+                            <span class="text-gray-600"><i class="fas fa-tachometer-alt mr-2 text-emerald-600"></i> 340 km/h</span>
+                            <span class="text-gray-600"><i class="fas fa-star mr-2 text-amber-400"></i> 9.9/10</span>
+                        </div>
+                        <div class="mb-4">
+                            <div class="flex justify-between text-sm mb-1">
+                                <span>Build Quality</span>
+                                <span>97%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-blue-600 h-2 rounded-full" style="width: 97%"></div>
+                            </div>
+                        </div>
+                        <div class="mb-6">
+                            <div class="flex justify-between text-sm mb-1">
+                                <span>Aesthetic Score</span>
+                                <span>97%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-emerald-600 h-2 rounded-full" style="width: 97%"></div>
+                            </div>
+                        </div>
+                        <a href="#" class="block text-center bg-black text-white py-2 rounded-lg hover:bg-gray-800 transition">View Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Filters -->
+    <section id="search" class="py-16 bg-gray-900 text-white px-4">
+        <div class="container mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-12">FIND YOUR <span class="text-emerald-400">PERFECT CAR</span></h2>
+            
+            <div class="max-w-4xl mx-auto bg-gray-800 rounded-xl p-8 shadow-lg">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Minimum Speed (km/h)</label>
+                        <select class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2">
+                            <option>Any</option>
+                            <option>250+</option>
+                            <option>300+</option>
+                            <option>350+</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Build Quality</label>
+                        <select class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2">
+                            <option>Any</option>
+                            <option>90%+</option>
+                            <option>95%+</option>
+                            <option>98%+</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Design Rating</label>
+                        <select class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2">
+                            <option>Any</option>
+                            <option>9/10+</option>
+                            <option>9.5/10+</option>
+                            <option>9.8/10+</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-3 rounded-lg font-semibold transition">
+                    Search 142 Premium Vehicles
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Metrics -->
+    <section id="metrics" class="py-16 px-4">
+        <div class="container mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-12">OUR <span class="text-emerald-600">EVALUATION</span> SYSTEM</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <div class="text-center p-6 bg-white rounded-xl shadow-md">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-shield-alt text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Build Quality</h3>
+                    <p class="text-gray-600">We assess material quality, fit-and-finish, reliability data, and mechanical durability through rigorous testing.</p>
+                </div>
+                <div class="text-center p-6 bg-white rounded-xl shadow-md">
+                    <div class="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-palette text-emerald-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Aesthetic Design</h3>
+                    <p class="text-gray-600">Our panel of designers evaluates proportions, styling coherence, paint quality, and interior craftsmanship.</p>
+                </div>
+                <div class="text-center p-6 bg-white rounded-xl shadow-md">
+                    <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-tachometer-alt text-red-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Performance</h3>
+                    <p class="text-gray-600">Track-tested metrics including 0-100km/h, top speed, braking distance, and handling precision.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-12 px-4">
+        <div class="container mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold text-emerald-400 mb-4">ELITE MOTORS</h3>
+                    <p class="text-gray-400">The definitive destination for performance-focused automotive excellence.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Inventory</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">New Arrivals</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Top Speed Collection</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Best Design Awards</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Company</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Our Methodology</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Test Drive Events</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Certification Process</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Contact</h4>
+                    <ul class="space-y-2">
+                        <li class="text-gray-400">Monaco Showroom</li>
+                        <li class="text-gray-400">+377 12 345 678</li>
+                        <li class="text-gray-400">contact@elitemotors.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+                <p>© 2023 Elite Motors. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple animation for speed meters
+        document.querySelectorAll('.speed-meter').forEach(meter => {
+            const speed = meter.getAttribute('data-speed');
+            meter.style.setProperty('--speed-percent', `${speed}%`);
+        });
+    </script>
+</body>
+</html>
